@@ -1,0 +1,570 @@
+/* ==========================================
+           BASE & PARCHMENT TEXTURE
+        =========================================== */
+        body {
+            background-color: #E8D9BC;
+            background-image: radial-gradient(circle at 50% 0%, #F4E6C5 0%, #DFCCA5 100%);
+            font-family: 'Padauk', sans-serif;
+            color: #3D2314;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #FBF4E4;
+            background-image:
+                radial-gradient(rgba(197, 155, 39, 0.08) 1px, transparent 1px),
+                linear-gradient(180deg, #FBF4E4 0%, #F4E6C5 50%, #FBF4E4 100%);
+            background-size: 20px 20px, 100% 100%;
+            position: relative;
+            box-shadow: 0 0 50px rgba(61, 35, 20, 0.2);
+            overflow: hidden;
+        }
+
+        /* Terracotta / Burnt Amber Backdrop (from photo circle) */
+        .terracotta-backdrop {
+            background: radial-gradient(circle at 50% 35%, #C26B27 0%, #9E4B1D 55%, #7A3412 100%);
+        }
+
+        /* Antique Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #9A7214 0%, #E5C158 45%, #B89438 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Ornate Heritage Card */
+        .heritage-card {
+            background: rgba(255, 249, 238, 0.92);
+            border: 1.5px solid #D4AF37;
+            position: relative;
+            box-shadow: 0 10px 28px rgba(122, 52, 18, 0.08);
+        }
+        .heritage-card::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            pointer-events: none;
+        }
+
+        /* Royal Crimson Button */
+        .btn-crimson {
+            background: linear-gradient(135deg, #8E1B1B 0%, #A82828 50%, #6B1212 100%);
+            color: #FFF9EE;
+            border: 1px solid #D4AF37;
+            box-shadow: 0 8px 20px rgba(107, 18, 18, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .btn-crimson:hover, .btn-crimson:active {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(107, 18, 18, 0.45);
+        }
+
+        /* ==========================================
+           REALISTIC 3D WAX SEAL ENVELOPE OVERLAY
+        =========================================== */
+        #envelope-overlay {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 40%, #9E4B1D 0%, #61260A 100%);
+            transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+            overflow: hidden;
+        }
+
+        #envelope-overlay.fade-out {
+            opacity: 0;
+            transform: translateX(-50%) scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* 3D Envelope Wrapper */
+        .envelope-stage {
+            perspective: 1200px;
+            width: 310px;
+            height: 215px;
+            position: relative;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #DEC291;
+            border-radius: 6px;
+            box-shadow: 0 22px 45px rgba(25, 10, 2, 0.55);
+            transform-style: preserve-3d;
+        }
+
+        /* Envelope Back Layer (Lowest z-index) */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #D9BA86 0%, #CDAE7A 100%);
+            border-radius: 6px;
+            z-index: 1;
+        }
+
+        /* Inner Invitation Card (Strictly hidden inside closed envelope) */
+        .envelope-card {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            top: 14px;
+            bottom: 14px;
+            background: linear-gradient(180deg, #FDF9F0 0%, #F4EBD0 100%);
+            border: 2px solid #C59B27;
+            border-radius: 6px;
+            z-index: 2;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.96);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+            box-shadow: 0 8px 20px rgba(61, 35, 20, 0.2);
+            pointer-events: none;
+            transition:
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease,
+                visibility 0s linear 0s;
+        }
+
+        /* Step 3: Card slides UP out of the pocket in front of the open flap (z-index: 3)
+           while keeping left/right/bottom pockets (z-index: 4) in front of its lower edge */
+        .envelope-body.card-out .envelope-card {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-75%) scale(1.05);
+            z-index: 3;
+        }
+
+        /* Left Triangular Flap (In front of card's lower edge) */
+        .flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, #F4EBD0 0%, #E5C996 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            z-index: 4;
+            border-radius: 6px 0 0 6px;
+            filter: drop-shadow(2px 0 4px rgba(61, 35, 20, 0.18));
+        }
+
+        /* Right Triangular Flap (In front of card's lower edge) */
+        .flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(250deg, #F4EBD0 0%, #E2C38B 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            z-index: 4;
+            border-radius: 0 6px 6px 0;
+            filter: drop-shadow(-2px 0 4px rgba(61, 35, 20, 0.18));
+        }
+
+        /* Bottom Triangular Flap (Highest pocket layer so card pulls out from inside) */
+        .flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #E8CE9E 0%, #FDF9F0 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            z-index: 5;
+            border-radius: 0 0 6px 6px;
+            filter: drop-shadow(0 -2px 5px rgba(61, 35, 20, 0.2));
+        }
+
+        /* Top 3D Flipping Flap (Covers front when closed) */
+        .flap-top {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #FDF9F0 0%, #E6CA98 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 58%);
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.35s;
+            z-index: 6;
+            border-radius: 6px 6px 0 0;
+            filter: drop-shadow(0 5px 8px rgba(61, 35, 20, 0.28));
+        }
+
+        /* Step 2: Top flap flips backwards and drops z-index behind the card */
+        .envelope-body.flap-open .flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Realistic 3D Crimson Wax Seal */
+        #wax-seal {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 78px;
+            height: 78px;
+            z-index: 10;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+        }
+
+        #wax-seal:active {
+            transform: translate(-50%, -50%) scale(0.92);
+        }
+
+        /* Step 1: Wax seal scales down and fades out */
+        #wax-seal.cracked {
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .seal-outer {
+            width: 100%;
+            height: 100%;
+            border-radius: 46% 54% 49% 51% / 52% 48% 52% 48%;
+            background: radial-gradient(circle at 32% 30%, #B83232 0%, #8E1B1B 48%, #590E0E 100%);
+            box-shadow:
+                0 6px 14px rgba(30, 5, 5, 0.55),
+                inset 0 2px 4px rgba(255, 190, 190, 0.35),
+                inset 0 -3px 6px rgba(45, 5, 5, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: seal-pulse 2.2s infinite ease-in-out;
+        }
+
+        .seal-inner {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(229, 193, 88, 0.78);
+            box-shadow:
+                inset 0 2px 6px rgba(40, 5, 5, 0.6),
+                0 1px 2px rgba(255, 210, 150, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes seal-pulse {
+            0%, 100% {
+                box-shadow:
+                    0 6px 14px rgba(30, 5, 5, 0.55),
+                    0 0 0 0 rgba(229, 193, 88, 0.65),
+                    inset 0 2px 4px rgba(255, 190, 190, 0.35);
+            }
+            50% {
+                box-shadow:
+                    0 6px 14px rgba(30, 5, 5, 0.55),
+                    0 0 0 14px rgba(229, 193, 88, 0),
+                    inset 0 2px 4px rgba(255, 190, 190, 0.35);
+            }
+        }
+
+        /* ==========================================
+           FLOATING GINKGO LEAVES CANVAS
+        =========================================== */
+        #ginkgo-canvas {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Music Spinning Animation */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .music-playing {
+            animation: spin-slow 4.5s linear infinite;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%) translateY(18px);
+            background: #6B1212;
+            color: #FFF9EE;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            border: 1px solid #D4AF37;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            white-space: nowrap;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #FBF4E4; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+
+        /* Static sample wishes (not connected to Google Sheets) */
+        .sample-wish-card {
+            background: rgba(255, 249, 238, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 10px;
+            padding: 13px 14px;
+            box-shadow: 0 3px 10px rgba(61, 35, 20, 0.06);
+        }
+
+        /* Separate auto-rotating wedding photo gallery */
+        .rotating-gallery {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.8);
+            border-radius: 14px;
+            background: #F4E6C5;
+            box-shadow: 0 8px 22px rgba(61, 35, 20, 0.14);
+        }
+        .rotating-gallery-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+        .rotating-gallery-frame img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            opacity: 1; transform: scale(1);
+            transition: opacity 0.45s ease, transform 5.5s ease;
+        }
+        .rotating-gallery-frame img.is-changing { opacity: 0.25; transform: scale(1.035); }
+        .rotating-gallery-shade {
+            position: absolute; inset: 45% 0 0;
+            background: linear-gradient(transparent, rgba(35, 20, 12, 0.66));
+            pointer-events: none;
+        }
+        .rotating-gallery-caption {
+            position: absolute; left: 14%; right: 14%; bottom: 27px;
+            color: #FFF9EE; text-align: center; font-size: 0.9rem;
+            text-shadow: 0 1px 5px rgba(0,0,0,.55);
+        }
+        .rotating-gallery-arrow {
+            position: absolute; top: 45%; transform: translateY(-50%);
+            width: 34px; height: 34px; border-radius: 50%;
+            display: grid; place-items: center;
+            color: #FFF9EE; background: rgba(61, 35, 20, 0.58);
+            border: 1px solid rgba(255, 249, 238, 0.65);
+            font: 26px/1 Georgia, serif; cursor: pointer; z-index: 2;
+        }
+        .rotating-gallery-prev { left: 10px; }
+        .rotating-gallery-next { right: 10px; }
+        .rotating-gallery-dots {
+            position: absolute; bottom: 9px; left: 0; right: 0;
+            display: flex; justify-content: center; gap: 7px; z-index: 3;
+        }
+        .rotating-gallery-dot {
+            width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%;
+            background: rgba(255, 249, 238, 0.55); cursor: pointer;
+        }
+        .rotating-gallery-dot.active { background: #E5C158; transform: scale(1.25); }
+        @media (prefers-reduced-motion: reduce) {
+            .rotating-gallery-frame img { transition: none; }
+        }
+
+
+        /* Interactive 3D wedding memory carousel */
+        .memory-carousel {
+            position: relative;
+            width: 100%;
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 4px 0 30px;
+            perspective: 1200px;
+            touch-action: pan-y;
+            user-select: none;
+        }
+        .memory-carousel-stage {
+            position: relative;
+            width: 100%;
+            height: clamp(245px, 66vw, 390px);
+            max-height: 390px;
+            perspective: 1200px;
+            transform-style: preserve-3d;
+            cursor: grab;
+            touch-action: pan-y;
+            outline: none;
+        }
+        .memory-carousel-stage.is-dragging { cursor: grabbing; }
+        .memory-carousel-track { position: absolute; inset: 0; transform-style: preserve-3d; }
+        .memory-carousel-card {
+            position: absolute;
+            left: 50%; top: 0;
+            width: min(68%, 310px);
+            height: 100%;
+            overflow: hidden;
+            padding: 0;
+            border: 2px solid rgba(212,175,55,.85);
+            border-radius: 16px;
+            background: #F4E6C5;
+            box-shadow: 0 16px 34px rgba(61,35,20,.22);
+            transform: translateX(-50%);
+            transition: transform .55s cubic-bezier(.2,.75,.25,1), opacity .4s ease, filter .4s ease;
+            filter: saturate(.88);
+            cursor: pointer;
+        }
+        .memory-carousel-card.is-active { filter: saturate(1); box-shadow: 0 20px 42px rgba(61,35,20,.28); }
+        .memory-carousel-card img { width:100%; height:100%; display:block; object-fit:cover; pointer-events:none; }
+        .memory-carousel-card-shade { position:absolute; inset:48% 0 0; background:linear-gradient(transparent,rgba(35,20,12,.76)); pointer-events:none; }
+        .memory-carousel-card-caption {
+            position:absolute; left:10px; right:10px; bottom:18px;
+            color:#FFF9EE; text-align:center; font-family:'Padauk',sans-serif;
+            font-size:clamp(11px,2.8vw,14px); line-height:1.5;
+            text-shadow:0 1px 5px rgba(0,0,0,.65); pointer-events:none;
+        }
+        .memory-carousel-arrow {
+            position:absolute; top:42%; z-index:30;
+            width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+            color:#FFF9EE; background:rgba(61,35,20,.72); border:1px solid rgba(255,249,238,.7);
+            font:28px/1 Georgia,serif; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.16);
+        }
+        .memory-carousel-prev { left:0; }
+        .memory-carousel-next { right:0; }
+        .memory-carousel-dots { display:flex; justify-content:center; gap:8px; margin-top:12px; }
+        .memory-carousel-dot { width:7px; height:7px; padding:0; border:0; border-radius:50%; background:rgba(142,27,27,.25); cursor:pointer; }
+        .memory-carousel-dot.active { background:#9E4B1D; transform:scale(1.35); }
+        .memory-carousel-hint { margin-top:8px; text-align:center; color:#8B684B; font-size:10px; letter-spacing:.04em; }
+        @media (max-width:420px) {
+            .memory-carousel-card { width:70%; }
+            .memory-carousel-arrow { width:32px; height:32px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .memory-carousel-card { transition:none; }
+        }
+
+
+/* Timeline typography: prevent Burmese glyphs from colliding vertically. */
+.event-timeline {
+    padding-bottom: 0.35rem;
+}
+.event-timeline > div {
+    padding-bottom: 0.45rem;
+}
+.event-timeline h4 {
+    line-height: 1.95 !important;
+    margin-top: 0.12rem;
+    margin-bottom: 0.18rem;
+    overflow: visible;
+}
+.event-timeline p {
+    line-height: 1.9 !important;
+    overflow: visible;
+}
+.event-timeline p.font-serif {
+    line-height: 1.45 !important;
+    margin-bottom: 0.12rem;
+}
+@media (max-width: 640px) {
+    .event-timeline h4 {
+        line-height: 2.05 !important;
+    }
+    .event-timeline p {
+        line-height: 2 !important;
+    }
+}
+
+
+/* Scroll hint: appears after the envelope opens and disappears on scroll */
+#scroll-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translate(-50%, 12px);
+    z-index: 39;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid rgba(201, 164, 92, 0.75);
+    border-radius: 999px;
+    background: rgba(50, 25, 28, 0.92);
+    color: #f7e8c8;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+    cursor: pointer;
+}
+
+#scroll-hint.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    animation: scroll-hint-bob 1.5s ease-in-out infinite;
+}
+
+#scroll-hint i {
+    width: 16px;
+    height: 16px;
+}
+
+@keyframes scroll-hint-bob {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #scroll-hint.visible {
+        animation: none;
+    }
+}

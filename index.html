@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="my" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="google" content="notranslate">
+    <meta name="description" content="ဇင်ပိုင်ဦး နှင့် မေသဇင်ဦး တို့၏ မင်္ဂလာအခမ်းအနားသို့ ချစ်ခင်ရသူ မိတ်ဆွေများအားလုံးကို နွေးထွေးစွာ ဖိတ်ကြားအပ်ပါသည်။">
+
+    <title>မင်္ဂလာဖိတ်စာ | ဇင်ပိုင်ဦး &amp; မေသဇင်ဦး</title>
+
+    <!-- Social Sharing Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="my_MM">
+    <meta property="og:url" content="https://zinpaingmayzin.weddingzm.workers.dev/">
+    <meta property="og:site_name" content="Wedding Invitation">
+    <meta property="og:title" content="မင်္ဂလာဖိတ်စာ | ဇင်ပိုင်ဦး နှင့် မေသဇင်ဦး">
+    <meta property="og:description" content="ဇင်ပိုင်ဦး နှင့် မေသဇင်ဦးတို့ရဲ့ မင်္ဂလာနေ့လေးမှာ အတူတူ ပျော်ရွှင်စွာ ပါဝင်ဆင်နွှဲပေးဖို့ ဖိတ်ခေါ်ပါတယ်။">
+    <meta property="og:image" content="https://zinpaingmayzin.weddingzm.workers.dev/assets/wedding-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ဇင်ပိုင်ဦး နှင့် မေသဇင်ဦး မင်္ဂလာဖိတ်စာ">
+
+    <!-- Twitter Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="မင်္ဂလာဖိတ်စာ | ဇင်ပိုင်ဦး နှင့် မေသဇင်ဦး">
+    <meta name="twitter:description" content="ဇင်ပိုင်ဦး နှင့် မေသဇင်ဦးတို့ရဲ့ မင်္ဂလာနေ့လေးမှာ အတူတူ ပျော်ရွှင်စွာ ပါဝင်ဆင်နွှဲပေးဖို့ ဖိတ်ခေါ်ပါတယ်။">
+    <meta name="twitter:image" content="https://zinpaingmayzin.weddingzm.workers.dev/assets/wedding-preview.png">
+    <meta name="twitter:image:alt" content="ဇင်ပိုင်ဦး နှင့် မေသဇင်ဦး မင်္ဂလာဖိတ်စာ">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            light: '#FFF9EE',
+                            DEFAULT: '#FBF4E4',
+                            dark: '#F4E6C5',
+                        },
+                        amberBg: {
+                            light: '#C26B27',
+                            DEFAULT: '#9E4B1D',
+                            dark: '#7A3412',
+                        },
+                        gold: {
+                            light: '#E5C158',
+                            DEFAULT: '#D4AF37',
+                            dark: '#C59B27',
+                            muted: '#B89438',
+                        },
+                        crimson: {
+                            light: '#A82828',
+                            DEFAULT: '#8E1B1B',
+                            dark: '#6B1212',
+                        },
+                        espresso: {
+                            DEFAULT: '#3D2314',
+                            soft: '#5C3A21',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        mmSerif: ['"Noto Serif Myanmar"', '"Padauk"', 'serif'],
+                        mmBody: ['"Padauk"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="locked">
+
+    <!-- Floating Golden Ginkgo Leaves Effect -->
+    <canvas id="ginkgo-canvas"></canvas>
+
+    <!-- WAX SEAL ENVELOPE SCREEN -->
+    <div id="envelope-overlay">
+        <!-- Decorative Inner Border -->
+        <div class="absolute inset-5 border border-gold/30 pointer-events-none rounded-sm"></div>
+
+        <!-- Subtle Ginkgo SVG Ornament Top -->
+        <p class="font-serif tracking-[0.28em] text-gold-light text-xs uppercase mb-3 opacity-90">Wedding Invitation</p>
+        <h1 class="font-mmSerif text-xl font-bold text-cream-light mb-8 text-center px-6">
+            ဇင်ပိုင်ဦး <span class="font-serif italic text-gold-light mx-1">&amp;</span> မေသဇင်ဦး
+        </h1>
+
+        <!-- 3D Envelope -->
+        <div class="envelope-stage">
+            <div class="envelope-body" id="envelope-body">
+                <!-- Envelope Back Layer -->
+                <div class="envelope-back"></div>
+
+                <!-- Inner Cream Card (Hidden inside until flap opens) -->
+                <div class="envelope-card">
+                    <p class="font-serif text-[10px] tracking-[0.2em] text-amberBg uppercase font-semibold">Save The Date</p>
+                    <p class="font-mmSerif font-bold text-espresso text-base mt-1">မင်္ဂလာဖိတ်ကြားလွှာ</p>
+                    <div class="w-10 h-[1px] bg-gold my-2"></div>
+                    <p class="font-mmSerif text-sm font-bold text-crimson">ဇင်ပိုင်ဦး &amp; မေသဇင်ဦး</p>
+                    <p class="font-serif italic text-amberBg font-semibold text-xs mt-1">17 . 01 . 2027</p>
+                </div>
+
+                <!-- Envelope Flaps -->
+                <div class="flap-left"></div>
+                <div class="flap-right"></div>
+                <div class="flap-bottom"></div>
+                <div class="flap-top"></div>
+
+                <!-- Realistic 3D Crimson Wax Seal (Tap to Open!) -->
+                <button id="wax-seal" aria-label="Tap the wax seal to open invitation">
+                    <div class="seal-outer">
+                        <div class="seal-inner">
+                            <!-- <span class="font-serif text-lg font-bold text-gold-light tracking-wider leading-none">Zin&amp;May</span> -->
+                            <svg class="w-3 h-3 text-gold-light/90 mt-0.5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <p id="seal-hint" class="mt-9 font-mmBody text-sm text-cream-light/95 flex items-center gap-2 tracking-wide animate-pulse transition-opacity duration-300">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold-light"></i>
+            <span>ချိတ်တံဆိပ်ကို နှိပ်၍ ဖိတ်စာဖွင့်ပါ</span>
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold-light"></i>
+        </p>
+    </div>
+
+    <!-- Main Content -->
+    <main class="app-shell">
+        <section class="relative pt-10 pb-12 px-6 text-center overflow-hidden">
+            <div class="reveal mb-5">
+                <p class="font-serif tracking-[0.25em] text-amberBg text-xs uppercase font-semibold mb-2">The Wedding Of</p>
+                <p class="font-mmSerif text-espresso font-bold text-sm mt-1">မင်္ဂလာအခမ်းအနား ဖိတ်ကြားလွှာ</p>
+            </div>
+
+            <div class="reveal relative w-64 sm:w-72 mx-auto my-4">
+                <div class="absolute -inset-2.5 rounded-t-full border-2 border-gold/70 pointer-events-none"></div>
+                <div class="w-full aspect-[3/4] rounded-t-full terracotta-backdrop p-1.5 shadow-2xl overflow-hidden relative">
+                    <div class="w-full h-full rounded-t-full overflow-hidden border border-gold-light/60 relative">
+                        <img
+                            src="assets/heroimg.jpg"
+                            alt="Couple Portrait"
+                            class="w-full h-full object-cover object-top"
+                            onerror="this.src='https://placehold.co/600x800/9E4B1D/FBF4E4?text=Aung+Kyaw+%26+Thandar'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-amberBg-dark/45 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal mt-7">
+                <h2 class="font-mmSerif text-2xl sm:text-3xl font-bold text-espresso leading-snug">
+                    ဇင်ပိုင်ဦး <span class="font-serif text-crimson mx-1">&amp;</span> မေသဇင်ဦး
+                </h2>
+                <p class="font-serif italic text-amberBg text-base font-semibold mt-1">Zin Paing Oo &amp; May Thazin Oo</p>
+
+                <div class="flex items-center justify-center gap-3 my-4 text-espresso-soft font-mmBody text-sm font-bold">
+                    <span class="h-[1px] w-10 bg-gold-dark/70"></span>
+                    <span>၁၇ . ၁ . ၂၀၂၇</span>
+                    <span class="h-[1px] w-10 bg-gold-dark/70"></span>
+                </div>
+
+                <!-- Live Countdown Timer in Antique Gold Cards -->
+                <div class="grid grid-cols-4 gap-2.5 max-w-[330px] mx-auto my-5">
+                    <div class="terracotta-backdrop text-cream-light rounded-lg py-2.5 px-1 shadow-md border border-gold-light/80">
+                        <div id="cd-days" class="font-serif text-2xl font-bold text-gold-light leading-none">00</div>
+                        <div class="font-mmBody text-[11px] text-cream-light/90 mt-1">ရက်</div>
+                    </div>
+                    <div class="terracotta-backdrop text-cream-light rounded-lg py-2.5 px-1 shadow-md border border-gold-light/80">
+                        <div id="cd-hours" class="font-serif text-2xl font-bold text-gold-light leading-none">00</div>
+                        <div class="font-mmBody text-[11px] text-cream-light/90 mt-1">နာရီ</div>
+                    </div>
+                    <div class="terracotta-backdrop text-cream-light rounded-lg py-2.5 px-1 shadow-md border border-gold-light/80">
+                        <div id="cd-minutes" class="font-serif text-2xl font-bold text-gold-light leading-none">00</div>
+                        <div class="font-mmBody text-[11px] text-cream-light/90 mt-1">မိနစ်</div>
+                    </div>
+                    <div class="terracotta-backdrop text-cream-light rounded-lg py-2.5 px-1 shadow-md border border-gold-light/80">
+                        <div id="cd-seconds" class="font-serif text-2xl font-bold text-gold-light leading-none">00</div>
+                        <div class="font-mmBody text-[11px] text-cream-light/90 mt-1">စက္ကန့်</div>
+                    </div>
+                </div>
+
+                <!-- Add to Calendar (.ics for Android and iOS) -->
+                
+                <a
+                    href="wedding.ics"
+                    type="text/calendar"
+                    class="inline-flex items-center gap-2 border border-gold-dark bg-cream-light/80 hover:bg-cream-dark text-espresso px-5 py-2.5 rounded-full text-xs font-mmBody font-bold shadow-sm transition"
+                >
+                    <i data-lucide="calendar-plus" class="w-4 h-4 text-crimson"></i>
+                    <span>ပြက္ခဒိန်တွင် မှတ်သားရန်</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="py-10 px-5">
+            <div class="heritage-card rounded-sm p-7 text-center reveal">
+                <i data-lucide="crown" class="w-6 h-6 text-gold-dark mx-auto mb-2.5"></i>
+                <h3 class="font-mmSerif text-lg font-bold text-crimson mb-5">မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ</h3>
+
+                <div class="font-mmBody text-sm leading-7 text-espresso-soft space-y-4">
+                    <p>
+                        မွန်ပြည်နယ်၊ ဘီလူးကျွန်း၊ ချောင်းဆုံမြို့နယ်၊ ကွမ်သဲကျေးရွာ မြောက်ပိုင်းနေ<br>
+                        <span class="font-bold text-espresso">ဦးအတာလွင် + ဒေါ်ထွေးညို</span> တို့၏ သားကြီး<br>
+                        <span class="font-mmSerif font-bold text-base text-amberBg block mt-0.5">မောင်ဇင်ပိုင်ဦး (ခ) ဖိုးသား</span>
+                        <span class="text-xs">B.E (Mechanical)</span>
+                    </p>
+
+                    <div class="font-serif italic text-gold-dark text-2xl leading-none">&amp;</div>
+
+                    <p>
+                        မွန်ပြည်နယ်၊ ဘီလူးကျွန်း၊ ချောင်းဆုံမြို့နယ်၊ သက္ကောကျေးရွာ ရပ်ကွက်(၁၄)နေ<br>
+                        <span class="font-bold text-espresso">ဦးဟန်ဦး + ဒေါ်သီတာအေး</span> တို့၏ တစ်ဦးတည်းသောသမီး<br>
+                        <span class="font-mmSerif font-bold text-base text-amberBg block mt-0.5">မမေသဇင်ဦး</span>
+                        <span class="text-xs">B.Sc (Chemistry)</span>
+                    </p>
+                </div>
+
+                <div class="w-16 h-[1px] bg-gold mx-auto my-5"></div>
+
+                <p class="font-mmBody text-sm leading-7 text-espresso">
+                    တို့၏ မင်္ဂလာဧည့်ခံပွဲကို အောက်ပါအစီအစဉ်အတိုင်း ကျင်းပပြုလုပ်မည်ဖြစ်ပါ၍ ကြွရောက်ချီးမြှင့်ပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။
+                </p>
+
+                <div class="mt-6 bg-cream-dark/60 border border-gold/50 rounded-md p-4 text-sm font-mmBody space-y-2.5 text-espresso">
+                    <div class="flex items-center justify-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-crimson shrink-0"></i>
+                        <span class="font-bold">၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ (၁၇) ရက် (တနင်္ဂနွေနေ့)</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <i data-lucide="calendar-days" class="w-4 h-4 text-crimson shrink-0"></i>
+                        <span>မြန်မာသက္ကရာဇ် ၁၃၈၈ ခုနှစ်၊ ပြာသိုလဆန်း ၁၀ ရက်</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-crimson shrink-0"></i>
+                        <span>နံနက် (၀၈:၀၀)နာရီ မှ နံနက် (၁၁:၀၀)နာရီ အထိ</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-crimson shrink-0"></i>
+                        <span>သက္ကောကျေးရွာ ရပ်ကွက်(၁၄)၊ ဝယ်ကျိုက် ဘုန်းကြီးကျောင်းအနီး၊ (ဦးမောင်မြင့်)+ဒေါ်ခင်သန်း သမီး ဒေါ်သီတာအေးတို့၏ မင်္ဂလာနေအိမ်</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT SCHEDULE / TIMELINE -->
+        <section class="py-10 px-6">
+            <div class="text-center mb-8 reveal">
+                <p class="font-serif tracking-[0.22em] text-amberBg text-xs uppercase font-semibold mb-2">
+                    Event Timeline
+                </p>
+                <h3 class="font-mmSerif text-xl font-bold text-espresso mt-2 leading-[2.2]">
+                    မင်္ဂလာအစီအစဉ်
+                </h3>
+            </div>
+
+            <div class="event-timeline relative border-l-2 border-gold/60 ml-5 space-y-9 reveal">
+
+                <div class="relative pl-7">
+                    <div class="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-crimson border-2 border-gold-light flex items-center justify-center text-cream-light shadow">
+                        <i data-lucide="flower-2" class="w-4 h-4"></i>
+                    </div>
+                    <p class="font-serif font-bold text-amberBg text-sm">အရုဏ်တက်ချိန်</p>
+                    <h4 class="font-mmSerif font-bold text-espresso text-base">
+                        မင်္ဂလာဆွမ်းကပ်လှူခြင်း
+                    </h4>
+                    <p class="font-mmBody text-xs text-espresso-soft mt-1 leading-relaxed">
+                        မင်္ဂလာဆွမ်းတော် ဆက်ကပ်လှူဒါန်း၍ ကုသိုလ်ကောင်းမှုများ ပြုလုပ်ခြင်း။
+                    </p>
+                </div>
+
+                <div class="relative pl-7">
+                    <div class="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-crimson border-2 border-gold-light flex items-center justify-center text-cream-light shadow">
+                        <i data-lucide="utensils" class="w-4 h-4"></i>
+                    </div>
+                    <p class="font-serif font-bold text-amberBg text-sm">08:00 AM to 11:00 AM</p>
+                    <h4 class="font-mmSerif font-bold text-espresso text-base">
+                        ဧည့်ခံကျွေးမွေးခြင်း
+                    </h4>
+                    <p class="font-mmBody text-xs text-espresso-soft mt-1 leading-relaxed">
+                        ကြွရောက်လာကြသော ဧည့်သည်တော်များအား နွေးထွေးပျူငှာစွာ ဧည့်ခံကျွေးမွေးခြင်း။
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PRE-WEDDING PHOTO GALLERY -->
+        <section class="py-10 px-5">
+            <div class="text-center mb-8 reveal">
+                <p class="font-serif tracking-[0.22em] text-amberBg text-xs uppercase font-semibold mb-2">
+                    Our Moments
+                </p>
+                <h3 class="font-mmSerif text-xl font-bold text-espresso mt-2 leading-[2.2]">
+                    အမှတ်တရ ဓာတ်ပုံများ
+                </h3>
+            </div>
+
+            <!-- 2-Column Mobile-Friendly Grid -->
+            <div class="grid grid-cols-2 gap-3.5 reveal" id="gallery-grid"></div>
+        </section>
+
+        <!-- INTERACTIVE 3D MEMORY CAROUSEL -->
+        <section class="py-10 px-5 overflow-hidden">
+            <div class="text-center mb-6 reveal">
+                <p class="font-serif tracking-[0.22em] text-amberBg text-xs uppercase font-semibold mb-2">A Little More Memories</p>
+                <h3 class="font-mmSerif text-xl font-bold text-espresso mt-1">အမှတ်တရ ပုံရိပ်လေးများ</h3>
+                <!-- <p class="font-mmBody text-xs text-espresso-soft mt-2">ပုံလေးတွေကို လက်နဲ့ ဘယ်ညာဆွဲပြီး ကြည့်ရှုနိုင်ပါတယ်။</p> -->
+            </div>
+            <div class="memory-carousel reveal" id="memory-carousel" aria-label="3D wedding photo carousel">
+                <div class="memory-carousel-stage" id="memory-carousel-stage" tabindex="0" aria-label="Use left and right arrow keys to rotate photos">
+                    <div class="memory-carousel-track" id="memory-carousel-track"></div>
+                </div>
+                <button type="button" class="memory-carousel-arrow memory-carousel-prev" id="memory-carousel-prev" aria-label="Previous photo">‹</button>
+                <button type="button" class="memory-carousel-arrow memory-carousel-next" id="memory-carousel-next" aria-label="Next photo">›</button>
+                <div class="memory-carousel-dots" id="memory-carousel-dots" aria-label="Choose a photo"></div>
+                <p class="memory-carousel-hint font-mmBody">Drag / Swipe to explore</p>
+            </div>
+        </section>
+
+        <!-- VENUE & GOOGLE MAP -->
+        <section class="py-10 px-5">
+            <div class="text-center mb-6 reveal">
+                <p class="font-serif tracking-[0.22em] text-amberBg text-xs uppercase font-semibold mb-3">Venue &amp; Map</p>
+                <h3 class="font-mmSerif text-xl font-bold text-espresso mt-1">ကျင်းပမည့်နေရာ</h3>
+            </div>
+
+            <div class="heritage-card rounded-sm p-5 text-center reveal">
+                <div class="w-full h-44 rounded-md overflow-hidden mb-4 border border-gold/60 bg-cream-dark">
+                    <!-- TODO: Replace embed src with your exact venue Google Map embed URL -->
+                    <iframe
+                        src="https://maps.google.com/maps?q=16.4079167%2C97.5591944&z=15&output=embed"
+                        class="w-full h-full border-0"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Wedding Venue Map">
+                    </iframe>
+                </div>
+
+                <h4 class="font-mmSerif font-bold text-espresso text-lg">သတို့သမီးနေအိမ်</h4>
+                <p class="font-mmBody text-sm text-espresso-soft mt-1 mb-5">
+                    သက္ကောကျေးရွာ ရပ်ကွက်(၁၄)၊ ဝယ်ကျိုက် ဘုန်းကြီးကျောင်းအနီး၊ (ဦးမောင်မြင့်)+ဒေါ်ခင်သန်း သမီး ဒေါ်သီတာအေးတို့၏ မင်္ဂလာနေအိမ်။
+                </p>
+
+                <a
+                    href="https://www.google.com/maps?q=16.4079167,97.5591944"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-crimson inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full font-mmBody font-bold text-sm"
+                >
+                    <i data-lucide="navigation" class="w-4 h-4 text-gold-light"></i>
+                    <span>Google Map တွင် လမ်းညွှန်ကြည့်ရန်</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- WEDDING GIFT (KBZPay & WavePay QR) -->
+        <section class="py-12 px-5 terracotta-backdrop text-cream-light">
+            <div class="text-center mb-6 reveal">
+                <p class="font-serif tracking-[0.22em] text-gold-light text-xs uppercase mb-3">Wedding Gift</p>
+                <h3 class="font-mmSerif text-xl font-bold text-gold-light mt-1">မင်္ဂလာလက်ဖွဲ့ ပေးပို့ရန်</h3>
+                <p class="font-mmBody text-xs text-cream-light/90 mt-2 leading-relaxed">
+                    လူကိုယ်တိုင် မတက်ရောက်နိုင်သော်လည်း အွန်လိုင်းမှတစ်ဆင့် မင်္ဂလာလက်ဖွဲ့ ပေးပို့လိုပါက အောက်ပါ QR Code များမှ ပေးပို့နိုင်ပါသည်။
+                </p>
+            </div>
+
+            <div class="bg-cream text-espresso rounded-xl p-5 shadow-2xl border border-gold reveal">
+                <!-- Payment Tabs -->
+                <div class="grid grid-cols-2 gap-2 p-1 bg-cream-dark rounded-lg mb-5">
+                    <button onclick="switchGiftTab('kpay')" id="tab-kpay" class="py-2 rounded-md text-xs font-bold font-mmBody transition bg-crimson text-cream-light shadow">
+                        KBZPay (KPay)
+                    </button>
+                    <button onclick="switchGiftTab('wave')" id="tab-wave" class="py-2 rounded-md text-xs font-bold font-mmBody transition text-espresso hover:bg-gold/15">
+                        WavePay
+                    </button>
+                </div>
+
+                <!-- KPay Tab Content -->
+                <div id="gift-kpay" class="text-center space-y-3">
+                    <!-- TODO: Replace SVG with your actual KBZPay QR <img src="kpay-qr.jpg" ...> -->
+                    <div class="w-44 h-44 mx-auto bg-white p-3 rounded-lg border-2 border-gold/60 shadow-inner flex items-center justify-center">
+                        <img
+                                src="assets/kpay-qr.jpg"
+                                alt="KBZPay QR Code"
+                                class="w-full h-full object-contain"
+                        >
+                    </div>
+                    <div>
+                        <p class="font-mmBody text-xs text-espresso-soft">Account Name</p>
+                        <p class="font-mmSerif font-bold text-base text-espresso">U Zin Paing Oo</p>
+                    </div>
+                    <div class="bg-cream-dark/70 rounded-lg py-2.5 px-4 flex items-center justify-between border border-gold/50">
+                        <span class="font-mono font-bold text-sm tracking-wider text-espresso">09 690 770 771</span>
+                        <button onclick="copyText('09690770771')" class="text-xs font-mmBody font-bold bg-crimson text-cream-light px-3 py-1.5 rounded-md flex items-center gap-1 active:scale-95 transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- WavePay Tab Content -->
+                <div id="gift-wave" class="text-center space-y-3 hidden">
+                    <!-- TODO: Replace SVG with your actual WavePay QR <img src="wave-qr.jpg" ...> -->
+                    <div class="w-44 h-44 mx-auto bg-white p-3 rounded-lg border-2 border-gold/60 shadow-inner flex items-center justify-center">
+                            <img
+                                src="assets/wave-qr.jpg"
+                                alt="WavePay QR Code"
+                                class="w-full h-full object-contain"
+                            >
+                    </div>
+                    <div>
+                        <p class="font-mmBody text-xs text-espresso-soft">Account Name</p>
+                        <p class="font-mmSerif font-bold text-base text-espresso">Zin Paing Oo</p>
+                    </div>
+                    <div class="bg-cream-dark/70 rounded-lg py-2.5 px-4 flex items-center justify-between border border-gold/50">
+                        <span class="font-mono font-bold text-sm tracking-wider text-espresso">09 690 770 771</span>
+                        <button onclick="copyText('09690770771')" class="text-xs font-mmBody font-bold bg-crimson text-cream-light px-3 py-1.5 rounded-md flex items-center gap-1 active:scale-95 transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WEDDING WISHES / GUESTBOOK (NO RSVP!) -->
+        <section class="py-12 px-5">
+            <div class="heritage-card rounded-sm p-6 reveal">
+                <div class="text-center mb-6">
+                    <p class="font-serif tracking-[0.22em] text-amberBg text-xs uppercase font-semibold mb-2">Guestbook</p>
+                    <h3 class="font-mmSerif text-lg font-bold text-crimson mt-1">ဆုမွန်ကောင်းတောင်းစကားများ</h3>
+                    <p class="font-mmBody text-xs text-espresso-soft mt-1">မင်္ဂလာမောင်နှံအတွက် အမှတ်တရ ဆုတောင်းစကားလေး ရေးသားခဲ့နိုင်ပါသည်။</p>
+                </div>
+
+                <form id="wish-form" class="space-y-3 font-mmBody text-sm">
+                    <input
+                        type="text"
+                        id="wish-name"
+                        name="guestName"
+                        maxlength="80"
+                        required
+                        autocomplete="name"
+                        placeholder="သင့်အမည် ထည့်ပါ"
+                        class="w-full px-3.5 py-2.5 rounded-md border border-gold/70 bg-white text-espresso focus:outline-none focus:border-crimson"
+                    >
+                    <textarea
+                        id="wish-message"
+                        name="wishMessage"
+                        rows="3"
+                        maxlength="1500"
+                        required
+                        placeholder="မင်္ဂလာမောင်နှံအတွက် ဆုမွန်ကောင်းတောင်းစကား..."
+                        class="w-full px-3.5 py-2.5 rounded-md border border-gold/70 bg-white text-espresso focus:outline-none focus:border-crimson resize-none"
+                    ></textarea>
+                    <!-- Hidden honeypot field: real guests should leave this empty. -->
+                    <div class="absolute -left-[10000px]" aria-hidden="true">
+                        <label for="wish-website">Website</label>
+                        <input type="text" id="wish-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <button id="wish-submit" type="submit" class="btn-crimson w-full py-3 rounded-full font-bold text-sm">
+                        ဆုတောင်းစကား ပေးပို့မည်
+                    </button>
+                    <p id="wish-status" class="text-center text-xs text-espresso-soft" role="status" aria-live="polite">
+                        ဆုမွန်ကောင်းစကားများကို အမှတ်တရအဖြစ် သိမ်းဆည်းထားပါမည်။
+                    </p>
+                </form>
+
+                <!-- Two friend-style sample wishes. Static examples only; never submitted to Google Sheets. -->
+                <div class="sample-wishes space-y-3 mt-6" aria-label="သူငယ်ချင်းများရေးထားသည့် နမူနာဆုမွန်ကောင်းစာများ">
+                    <p class="font-mmBody text-xs text-amberBg font-bold text-center">သူငယ်ချင်းတွေရဲ့ ဆုတောင်းစကားလေးတွေ</p>
+                    <div class="sample-wish-card">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="font-mmSerif font-bold text-crimson text-xs">သန့်ဇင်-Trizon Learning Center</p>
+                            <span class="font-mmBody text-[10px] text-amberBg">သူငယ်ချင်း</span>
+                        </div>
+                        <p class="font-mmBody text-xs text-espresso mt-1 leading-relaxed">နောက်ဆုံးတော့ မင်္ဂလာဆောင်ကြတော့မယ်နော် 😄 နှစ်ယောက်လုံး အမြဲတမ်း ဒီလိုပဲ ပျော်ပျော်ရွှင်ရွှင်နဲ့ တစ်ယောက်ကိုတစ်ယောက် နားလည်ပေးပြီး လက်တွဲသွားနိုင်ကြပါစေ။ ❤️</p>
+                    </div>
+                    <div class="sample-wish-card">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="font-mmSerif font-bold text-crimson text-xs">ဇေယျာနိုင်</p>
+                            <span class="font-mmBody text-[10px] text-amberBg">သူငယ်ချင်း</span>
+                        </div>
+                        <p class="font-mmBody text-xs text-espresso mt-1 leading-relaxed">ဘဝတစ်လျှောက် စိတ်ချမ်းသာ ကိုယ်ကျန်းမာပြီး လိုအင်ဆန္ဒတွေ အတူတူ ဖြည့်ဆည်းနိုင်ကြပါစေ။ 🥰</p>
+                    </div>
+                    <!-- <p class="font-mmBody text-[10px] text-center text-espresso-soft">အထက်ပါစာများသည် နမူနာစာများသာဖြစ်ပြီး Google Sheets သို့ ပေးပို့ခြင်းမရှိပါ။</p> -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FOOTER -->
+        <footer class="terracotta-backdrop text-center py-10 px-6 text-cream-light border-t-4 border-gold">
+            <h4 class="font-mmSerif text-lg font-bold text-gold-light mb-2">ဇင်ပိုင်ဦး &amp; မေသဇင်ဦး</h4>
+            <p class="font-mmBody text-xs text-cream-light/90 leading-relaxed mb-5">
+                ကျွန်ုပ်တို့၏ မင်္ဂလာနေ့ရက်လေးတွင် ချစ်ခင်ရသူ မိတ်ဆွေသင်္ဂဟများနှင့်အတူ ပျော်ရွှင်မှုများ မျှဝေလိုပါသဖြင့် ကြွရောက်ချီးမြှင့်ပေးပါရန် လှိုက်လှဲစွာ ဖိတ်ကြားအပ်ပါသည်။
+            </p>
+            <div class="w-12 h-[1px] bg-gold-light/60 mx-auto mb-3"></div>
+            <p class="font-serif text-sm tracking-[0.25em] text-gold-light">Zin &amp; May • 2027</p>
+        </footer>
+
+    </main>
+
+    <audio id="background-music" src="assets/musicbg.mp3" loop preload="none"></audio>
+
+    <!-- Scroll Down Hint -->
+    <button id="scroll-hint" type="button" aria-label="အောက်သို့ ဆွဲကြည့်ပါ">
+        <span>အောက်သို့ ဆွဲကြည့်ပါ</span>
+        <i data-lucide="chevrons-down" aria-hidden="true"></i>
+    </button>
+
+    <!-- Floating Music Disc Button -->
+    <button id="music-toggle" aria-label="Toggle Music" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-crimson border-2 border-gold-light text-gold-light shadow-xl flex items-center justify-center cursor-pointer transition-transform active:scale-90 hidden">
+        <i data-lucide="music" id="music-icon" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Gallery Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden flex items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-5 right-5 text-cream-light/85 hover:text-white p-2">
+            <i data-lucide="x" class="w-7 h-7"></i>
+        </button>
+        <button onclick="changeSlide(-1)" class="absolute left-3 text-cream-light/85 hover:text-white p-2 bg-black/40 rounded-full">
+            <i data-lucide="chevron-left" class="w-7 h-7"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Gallery Preview" class="max-h-[82vh] max-w-full rounded-md object-contain shadow-2xl border border-gold/40">
+        <button onclick="changeSlide(1)" class="absolute right-3 text-cream-light/85 hover:text-white p-2 bg-black/40 rounded-full">
+            <i data-lucide="chevron-right" class="w-7 h-7"></i>
+        </button>
+    </div>
+
+    <!-- Toast Message -->
+    <div id="toast">ကူးယူပြီးပါပြီ!</div>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+    =========================================== -->
+    <script src="script.js"></script>
+</body>
+</html>
