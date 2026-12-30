@@ -81,8 +81,8 @@ waxSeal.addEventListener('click', () => {
 });
 
 
-// Myanmar Time: January 17, 2027, 08:00 AM (UTC+6:30)
-const weddingDate = new Date("2027-01-17T08:00:00+06:30").getTime();
+// Myanmar Time: January 17, 2027, 07:00 AM (UTC+6:30)
+const weddingDate = new Date("2027-01-17T07:00:00+06:30").getTime();
 
 function updateCountdown() {
     const now = Date.now();
